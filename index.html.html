@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Walimatul Khitan - Tema Spider-Man</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Bangers (Komik Superhero) & Plus Jakarta Sans (Teks Bersih) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tone.js untuk Efek Suara Jaring & Musik Latar Heroik Sintetis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    
+    <!-- FontAwesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        spidey: {
+                            red: '#D91E2A',
+                            darkred: '#9E1B1B',
+                            navy: '#0B1D3A',
+                            blue: '#1D3557',
+                            gold: '#F5C518',
+                            ink: '#090D16'
+                        }
+                    },
+                    fontFamily: {
+                        comic: ['"Bangers"', 'cursive', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'comic': '6px 6px 0px 0px #090D16',
+                        'comic-sm': '3px 3px 0px 0px #090D16',
+                        'comic-red': '6px 6px 0px 0px #E23636',
+                        'comic-gold': '5px 5px 0px 0px #FFD166',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Comic & Spider-Man Styling */
+        body {
+            background-color: #0B1D3A;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Halftone Comic Dot Pattern */
+        .bg-halftone {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px);
+            background-size: 16px 16px;
+        }
+
+        .bg-halftone-dark {
+            background-image: radial-gradient(rgba(9, 13, 22, 0.14) 1.5px, transparent 1.5px);
+            background-size: 12px 12px;
+        }
+
+        /* Spiderweb SVG Background Pattern */
+        .bg-spiderweb {
+            background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M60 0v120M0 60h120M17.57 17.57l84.86 84.86M102.43 17.57L17.57 102.43'/%3E%3Ccircle cx='60' cy='60' r='15'/%3E%3Ccircle cx='60' cy='60' r='30'/%3E%3Ccircle cx='60' cy='60' r='45'/%3E%3Ccircle cx='60' cy='60' r='60'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Comic Border & Panel Styles */
+        .comic-panel {
+            border: 3px solid #090D16;
+            border-radius: 1rem;
+            box-shadow: 6px 6px 0px 0px #090D16;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .comic-panel:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px 0px #090D16;
+        }
+
+        .comic-text-stroke {
+            -webkit-text-stroke: 1.5px #090D16;
+            text-shadow: 3px 3px 0px #090D16;
+        }
+
+        .comic-text-stroke-sm {
+            -webkit-text-stroke: 1px #090D16;
+            text-shadow: 2px 2px 0px #090D16;
+        }
+
+        /* Animasi Laba-Laba Turun di Sudut */
+        @keyframes spiderDrop {
+            0%, 100% { transform: translateY(-15px) rotate(-3deg); }
+            50% { transform: translateY(15px) rotate(3deg); }
+        }
+        .animate-spider {
+            animation: spiderDrop 4.5s ease-in-out infinite;
+        }
+
+        /* Animasi Denyut Tombol Komik */
+        @keyframes pulseHero {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+        .animate-hero-btn {
+            animation: pulseHero 2s infinite;
+        }
+
+        /* Efek Tembakan Jaring saat Klik */
+        .web-shot-overlay {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%) scale(0);
+            animation: webBurst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes webBurst {
+            0% { transform: translate(-50%, -50%) scale(0.1) rotate(0deg); opacity: 1; }
+            70% { transform: translate(-50%, -50%) scale(1.2) rotate(15deg); opacity: 0.9; }
+            100% { transform: translate(-50%, -50%) scale(1.5) rotate(20deg); opacity: 0; }
+        }
+
+        /* Transisi Pembuka Sampul */
+        #cover-screen {
+            transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.7s ease;
+        }
+        #cover-screen.opened {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1D3A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D91E2A;
+            border-radius: 4px;
+            border: 2px solid #0B1D3A;
+        }
+
+        /* Animasi Equalizer Bar Musik */
+        @keyframes eqBounce {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+        .eq-bar {
+            width: 3px;
+            height: 4px;
+            background-color: #F5C518;
+            border-radius: 2px;
+        }
+        .eq-playing .eq-bar:nth-child(1) { animation: eqBounce 0.6s ease-in-out infinite; }
+        .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.45s ease-in-out 0.15s infinite; }
+        .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.7s ease-in-out 0.3s infinite; }
+    </style>
+</head>
+<body class="font-sans antialiased bg-spidey-navy bg-spiderweb selection:bg-spidey-red selection:text-white">
+
+    <!-- ========================================== -->
+    <!-- DEKORASI LABA-LABA BERAYUN DI POJOK LAYAR  -->
+    <!-- ========================================== -->
+    <div class="fixed top-0 right-4 sm:right-8 z-40 pointer-events-none animate-spider">
+        <div class="flex flex-col items-center">
+            <!-- Benang Jaring -->
+            <div class="w-0.5 h-16 sm:h-24 bg-white/70"></div>
+            <!-- SVG Laba-Laba Bergaya Komik -->
+            <svg class="w-10 h-10 sm:w-12 sm:h-12 drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)]" viewBox="0 0 100 100" fill="none">
+                <circle cx="50" cy="55" r="18" fill="#E23636" stroke="#090D16" stroke-width="5"/>
+                <circle cx="50" cy="34" r="11" fill="#1D3557" stroke="#090D16" stroke-width="5"/>
+                <!-- Mata Spider-Man -->
+                <path d="M43 32 C43 28, 48 28, 48 34 Z" fill="white" stroke="#090D16" stroke-width="1.5"/>
+                <path d="M57 32 C57 28, 52 28, 52 34 Z" fill="white" stroke="#090D16" stroke-width="1.5"/>
+                <!-- Kaki Laba-Laba -->
+                <path d="M35 45 L15 30 L10 42" stroke="#090D16" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M33 54 L10 52 L8 65" stroke="#090D16" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M35 63 L15 72 L18 85" stroke="#090D16" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M65 45 L85 30 L90 42" stroke="#090D16" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M67 54 L90 52 L92 65" stroke="#090D16" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M65 63 L85 72 L82 85" stroke="#090D16" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 1. HALAMAN PEMBUKA (COVER / SAMPUL)        -->
+    <!-- ========================================== -->
+    <section id="cover-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center min-h-screen px-4 py-8 bg-gradient-to-br from-spidey-red via-spidey-darkred to-spidey-navy bg-halftone overflow-y-auto">
+        
+        <!-- Sudut Jaring Laba-Laba Dekoratif -->
+        <svg class="absolute top-0 left-0 w-40 h-40 sm:w-64 sm:h-64 text-white/15 pointer-events-none" viewBox="0 0 200 200" fill="none">
+            <path d="M0 0 L200 0 M0 0 L185 75 M0 0 L140 140 M0 0 L75 185 M0 0 L0 200" stroke="currentColor" stroke-width="2"/>
+            <path d="M40 0 Q35 35 0 40 M85 0 Q75 75 0 85 M135 0 Q115 115 0 135 M185 0 Q155 155 0 185" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <svg class="absolute bottom-0 right-0 w-40 h-40 sm:w-64 sm:h-64 text-white/15 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="none">
+            <path d="M0 0 L200 0 M0 0 L185 75 M0 0 L140 140 M0 0 L75 185 M0 0 L0 200" stroke="currentColor" stroke-width="2"/>
+            <path d="M40 0 Q35 35 0 40 M85 0 Q75 75 0 85 M135 0 Q115 115 0 135 M185 0 Q155 155 0 185" stroke="currentColor" stroke-width="2"/>
+        </svg>
+
+        <!-- Kontainer Utama Sampul -->
+        <div class="relative z-10 max-w-lg w-full text-center flex flex-col items-center my-auto">
+            
+            <!-- Badge Komik Atas -->
+            <div class="inline-block bg-spidey-gold text-spidey-ink font-comic tracking-wider text-lg sm:text-xl px-5 py-1 rounded-full border-3 border-spidey-ink shadow-comic-sm -rotate-2 mb-4">
+                SPECIAL EDITION • WALIMATUL KHITAN
+            </div>
+
+            <!-- Ilustrasi SVG Topeng Spider-Man Kustom -->
+            <div class="relative w-32 h-36 sm:w-40 sm:h-44 mb-4 drop-shadow-[0_10px_12px_rgba(9,13,22,0.65)]">
+                <svg viewBox="0 0 200 220" class="w-full h-full">
+                    <!-- Bentuk Kepala Topeng -->
+                    <path d="M100 12 C152 12, 182 52, 178 112 C174 162, 142 206, 100 208 C58 206, 26 162, 22 112 C18 52, 48 12, 100 12 Z" fill="#E23636" stroke="#090D16" stroke-width="7"/>
+                    <!-- Bayangan Sisi Topeng -->
+                    <path d="M100 12 C152 12, 182 52, 178 112 C174 162, 142 206, 100 208 C128 190, 148 152, 150 112 C152 62, 130 24, 100 12 Z" fill="#B91C1C" opacity="0.55"/>
+                    <!-- Garis Jaring Vertikal & Diagonal Topeng -->
+                    <g stroke="#090D16" stroke-width="2.5" opacity="0.75" fill="none">
+                        <line x1="100" y1="14" x2="100" y2="206"/>
+                        <path d="M100 105 L42 35"/>
+                        <path d="M100 105 L158 35"/>
+                        <path d="M100 105 L24 105"/>
+                        <path d="M100 105 L176 105"/>
+                        <path d="M100 105 L45 175"/>
+                        <path d="M100 105 L155 175"/>
+                        <!-- Lingkaran Jaring Konsentris -->
+                        <ellipse cx="100" cy="105" rx="28" ry="34"/>
+                        <ellipse cx="100" cy="105" rx="54" ry="66"/>
+                        <ellipse cx="100" cy="105" rx="75" ry="92"/>
+                    </g>
+                    <!-- Mata Kiri Spider-Man -->
+                    <path d="M36 92 C42 74, 76 82, 88 114 C68 126, 38 116, 36 92 Z" fill="#FFFFFF" stroke="#090D16" stroke-width="6" stroke-linejoin="round"/>
+                    <!-- Mata Kanan Spider-Man -->
+                    <path d="M164 92 C158 74, 124 82, 112 114 C132 126, 162 116, 164 92 Z" fill="#FFFFFF" stroke="#090D16" stroke-width="6" stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <!-- Judul Utama -->
+            <p class="text-white/90 font-semibold tracking-widest uppercase text-xs sm:text-sm mb-1">
+                Undangan Tasyakuran Khitan
+            </p>
+            <h1 id="cover-child-name" class="font-comic text-4xl sm:text-6xl text-white tracking-wide comic-text-stroke mb-3 leading-tight">
+                MUHAMMAD AL-FATIH
+            </h1>
+            <p id="cover-date-preview" class="inline-block bg-spidey-navy/90 text-spidey-gold font-bold text-xs sm:text-sm px-4 py-1.5 rounded-lg border-2 border-spidey-ink mb-6">
+                Minggu, 27 Desember 2026
+            </p>
+
+            <!-- Kotak Nama Tamu Undangan -->
+            <div class="w-full max-w-sm bg-white text-spidey-ink p-4 sm:p-5 comic-panel bg-halftone-dark mb-6">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
+                    Kepada Yth. Bapak/Ibu/Saudara/i:
+                </p>
+                <h2 id="guest-name-display" class="text-xl sm:text-2xl font-extrabold text-spidey-navy break-words">
+                    Bapak/Ibu/Saudara/i
+                </h2>
+                <p class="text-[11px] text-slate-500 mt-1">
+                    Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di hari bahagia jagoan kami.
+                </p>
+            </div>
+
+            <!-- Tombol Buka Undangan -->
+            <button id="open-invitation-btn" onclick="openInvitation(event)" class="animate-hero-btn group relative inline-flex items-center gap-3 bg-spidey-gold hover:bg-yellow-300 text-spidey-ink font-comic text-2xl sm:text-3xl tracking-wider px-8 py-3.5 rounded-2xl border-4 border-spidey-ink shadow-comic active:translate-y-1 transition-all cursor-pointer">
+                <i class="fa-solid fa-spider text-spidey-red group-hover:rotate-12 transition-transform"></i>
+                <span>BUKA UNDANGAN</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- KONTEN UTAMA UNDANGAN (SETELAH DIBUKA)     -->
+    <!-- ========================================== -->
+    <main id="main-content" class="hidden pb-28">
+        
+        <!-- HERO BANNER ATAS -->
+        <header class="relative pt-10 pb-14 px-4 bg-gradient-to-b from-spidey-red via-spidey-darkred to-spidey-navy border-b-4 border-spidey-ink overflow-hidden">
+            <div class="absolute inset-0 bg-halftone opacity-60 pointer-events-none"></div>
+            
+            <div class="relative z-10 max-w-3xl mx-auto text-center">
+                <span class="inline-block bg-spidey-navy text-spidey-gold font-comic tracking-widest text-base sm:text-lg px-4 py-1 rounded-full border-2 border-spidey-ink shadow-comic-sm mb-3">
+                    SUPERHERO KHITAN CELEBRATION
+                </span>
+                <h1 id="hero-child-name" class="font-comic text-5xl sm:text-7xl text-white tracking-wider comic-text-stroke mb-2">
+                    MUHAMMAD AL-FATIH
+                </h1>
+                <p class="text-white/95 font-medium text-sm sm:text-base max-w-xl mx-auto">
+                    "Dengan langkah berani menjadi jagoan sholeh kebanggaan ayah dan bunda."
+                </p>
+            </div>
+        </header>
+
+        <!-- CONTAINER KONTEN UTAMA -->
+        <div class="max-w-3xl mx-auto px-4 -mt-6 space-y-10 relative z-20">
+
+            <!-- SECTION 1: SALAM & DOA PEMBUKA -->
+            <section class="bg-white text-spidey-ink p-6 sm:p-8 comic-panel bg-halftone-dark text-center">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-spidey-red text-white border-2 border-spidey-ink shadow-comic-sm mb-3">
+                    <i class="fa-solid fa-hands-praying text-xl"></i>
+                </div>
+                <h2 class="font-comic text-2xl sm:text-3xl text-spidey-red tracking-wide mb-2">
+                    ASSALAMU'ALAIKUM WR. WB.
+                </h2>
+                <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+                    Maha Suci Allah SWT yang telah menciptakan makhluk-Nya dengan sebaik-baik bentuk. Dengan memohon rahmat dan ridho-Nya, kami bermaksud menyelenggarakan syukuran <strong>Walimatul Khitan</strong> putra tercinta kami.
+                </p>
+                <div class="bg-spidey-navy text-white p-4 rounded-xl border-2 border-spidey-ink text-xs sm:text-sm italic">
+                    "Ya Allah, jadikanlah ia anak yang sholeh, sehat, cerdas, berani membela kebenaran, serta berbakti kepada kedua orang tua, agama, dan bangsa. Aamiin."
+                </div>
+            </section>
+
+            <!-- SECTION 2: PROFIL JAGOAN (KARTU KARAKTER SUPERHERO) -->
+            <section id="section-profil" class="scroll-mt-6">
+                <div class="flex items-center justify-center gap-3 mb-5">
+                    <span class="h-1 flex-1 bg-spidey-red rounded-full"></span>
+                    <h2 class="font-comic text-3xl sm:text-4xl text-spidey-gold tracking-wider comic-text-stroke-sm">
+                        PROFIL SANG JAGOAN
+                    </h2>
+                    <span class="h-1 flex-1 bg-spidey-red rounded-full"></span>
+                </div>
+
+                <div class="bg-gradient-to-br from-spidey-blue to-spidey-navy p-6 sm:p-8 comic-panel border-spidey-ink relative overflow-hidden">
+                    <!-- Badge Comic Issue -->
+                    <div class="absolute top-4 right-4 bg-spidey-red text-white font-comic text-sm px-3 py-1 rounded-md border-2 border-spidey-ink rotate-3">
+                        HERO #01
+                    </div>
+
+                    <div class="flex flex-col md:flex-row items-center gap-6 sm:gap-8">
+                        <!-- Bingkai Foto Jagoan Gaya Komik -->
+                        <div class="relative shrink-0">
+                            <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl border-4 border-spidey-ink bg-spidey-gold p-1.5 shadow-comic -rotate-2 overflow-hidden">
+                                <img id="child-photo-img" 
+                                     src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=500&q=80" 
+                                     onerror="this.src='https://placehold.co/400x400/E23636/FFFFFF?text=Jagoan+Khitan'"
+                                     alt="Foto Jagoan Khitan" 
+                                     class="w-full h-full object-cover rounded-xl border-2 border-spidey-ink">
+                            </div>
+                            <span class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-spidey-red text-white font-comic tracking-wider text-base px-4 py-0.5 rounded-full border-2 border-spidey-ink whitespace-nowrap shadow-comic-sm">
+                                THE BRAVE HERO!
+                            </span>
+                        </div>
+
+                        <!-- Biodata Lengkap -->
+                        <div class="text-center md:text-left flex-1">
+                            <p class="text-spidey-gold font-bold text-xs uppercase tracking-widest mb-1">
+                                Putra Kebanggaan
+                            </p>
+                            <h3 id="profile-full-name" class="font-comic text-3xl sm:text-4xl text-white tracking-wide comic-text-stroke-sm mb-1">
+                                Muhammad Al-Fatih
+                            </h3>
+                            <p class="inline-block bg-white/10 text-slate-200 text-xs font-semibold px-3 py-1 rounded-md mb-4">
+                                Panggilan: <span id="profile-nickname" class="text-spidey-gold font-bold">Fatih</span>
+                            </p>
+
+                            <div class="bg-spidey-ink/60 p-4 rounded-xl border-2 border-white/15 space-y-1.5 text-sm">
+                                <p class="text-slate-300 text-xs uppercase tracking-wider">Putra dari pasangan:</p>
+                                <p id="profile-parents" class="font-bold text-white text-base sm:text-lg">
+                                    Bapak Hendra Wijaya & Ibu Siti Rahmawati
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: HITUNG MUNDUR (COUNTDOWN TIMER) -->
+            <section class="bg-spidey-red p-6 sm:p-8 comic-panel bg-halftone text-center">
+                <h2 class="font-comic text-2xl sm:text-3xl text-white tracking-wider comic-text-stroke-sm mb-1">
+                    MENUJU HARI BERSEJARAH
+                </h2>
+                <p class="text-white/90 text-xs sm:text-sm mb-5">
+                    Jangan sampai terlewat momen spesial jagoan kami!
+                </p>
+
+                <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
+                    <div class="bg-white text-spidey-ink p-3 rounded-xl border-3 border-spidey-ink shadow-comic-sm">
+                        <span id="cd-days" class="block font-comic text-3xl sm:text-4xl text-spidey-red leading-none">00</span>
+                        <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-600">Hari</span>
+                    </div>
+                    <div class="bg-white text-spidey-ink p-3 rounded-xl border-3 border-spidey-ink shadow-comic-sm">
+                        <span id="cd-hours" class="block font-comic text-3xl sm:text-4xl text-spidey-navy leading-none">00</span>
+                        <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-600">Jam</span>
+                    </div>
+                    <div class="bg-white text-spidey-ink p-3 rounded-xl border-3 border-spidey-ink shadow-comic-sm">
+                        <span id="cd-minutes" class="block font-comic text-3xl sm:text-4xl text-spidey-navy leading-none">00</span>
+                        <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-600">Menit</span>
+                    </div>
+                    <div class="bg-spidey-gold text-spidey-ink p-3 rounded-xl border-3 border-spidey-ink shadow-comic-sm">
+                        <span id="cd-seconds" class="block font-comic text-3xl sm:text-4xl text-spidey-ink leading-none">00</span>
+                        <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-spidey-ink">Detik</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: WAKTU & LOKASI ACARA -->
+            <section id="section-acara" class="scroll-mt-6">
+                <div class="flex items-center justify-center gap-3 mb-5">
+                    <span class="h-1 flex-1 bg-spidey-gold rounded-full"></span>
+                    <h2 class="font-comic text-3xl sm:text-4xl text-white tracking-wider comic-text-stroke-sm">
+                        WAKTU & LOKASI
+                    </h2>
+                    <span class="h-1 flex-1 bg-spidey-gold rounded-full"></span>
+                </div>
+
+                <div class="bg-white text-spidey-ink p-6 sm:p-8 comic-panel bg-halftone-dark">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+                        <!-- Kartu Tanggal & Waktu -->
+                        <div class="bg-slate-50 p-5 rounded-xl border-2 border-spidey-ink flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-spidey-red text-white flex items-center justify-center shrink-0 border-2 border-spidey-ink">
+                                <i class="fa-solid fa-calendar-days text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-comic text-xl text-spidey-navy tracking-wide">HARI & WAKTU</h3>
+                                <p id="event-date-text" class="font-bold text-slate-800 text-sm sm:text-base mt-1">
+                                    Minggu, 27 Desember 2026
+                                </p>
+                                <p id="event-time-text" class="text-sm text-spidey-red font-semibold mt-0.5">
+                                    Pukul 09.00 WIB - Selesai
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Kartu Tempat & Alamat -->
+                        <div class="bg-slate-50 p-5 rounded-xl border-2 border-spidey-ink flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-spidey-blue text-white flex items-center justify-center shrink-0 border-2 border-spidey-ink">
+                                <i class="fa-solid fa-location-dot text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-comic text-xl text-spidey-navy tracking-wide">LOKASI ACARA</h3>
+                                <p id="event-venue-text" class="font-bold text-slate-800 text-sm sm:text-base mt-1">
+                                    Gedung Graha Batununggal Indah
+                                </p>
+                                <p id="event-address-text" class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
+                                    Jl. Batununggal Indah Raya No. 45, Mengger, Kec. Bandung Kidul, Kota Bandung, Jawa Barat 40266
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Aksi Kalender & Peta -->
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                        <a id="google-calendar-link" href="#" target="_blank" rel="noopener noreferrer" onclick="shootWebEffect(event)" class="flex-1 inline-flex items-center justify-center gap-2 bg-spidey-gold hover:bg-yellow-300 text-spidey-ink font-bold text-sm py-3.5 px-5 rounded-xl border-3 border-spidey-ink shadow-comic-sm transition-transform active:translate-y-0.5">
+                            <i class="fa-regular fa-calendar-plus text-lg"></i>
+                            <span>Simpan ke Google Kalender</span>
+                        </a>
+                        <a id="google-maps-link" href="https://maps.google.com/?q=Batununggal+Indah+Bandung" target="_blank" rel="noopener noreferrer" onclick="shootWebEffect(event)" class="flex-1 inline-flex items-center justify-center gap-2 bg-spidey-red hover:bg-red-600 text-white font-bold text-sm py-3.5 px-5 rounded-xl border-3 border-spidey-ink shadow-comic-sm transition-transform active:translate-y-0.5">
+                            <i class="fa-solid fa-map-location-dot text-lg"></i>
+                            <span>Buka di Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: GALERI PANEL KOMIK -->
+            <section id="section-galeri" class="scroll-mt-6">
+                <div class="flex items-center justify-center gap-3 mb-5">
+                    <span class="h-1 flex-1 bg-spidey-red rounded-full"></span>
+                    <h2 class="font-comic text-3xl sm:text-4xl text-spidey-gold tracking-wider comic-text-stroke-sm">
+                        GALERI KOMIK JAGOAN
+                    </h2>
+                    <span class="h-1 flex-1 bg-spidey-red rounded-full"></span>
+                </div>
+
+                <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    <!-- Item galeri akan dirender secara dinamis dari JavaScript -->
+                </div>
+            </section>
+
+            <!-- SECTION 6: UCAPAN & DOA (RSVP / BUKU TAMU) -->
+            <section id="section-ucapan" class="scroll-mt-6">
+                <div class="flex items-center justify-center gap-3 mb-5">
+                    <span class="h-1 flex-1 bg-spidey-gold rounded-full"></span>
+                    <h2 class="font-comic text-3xl sm:text-4xl text-white tracking-wider comic-text-stroke-sm">
+                        UCAPAN & DOA RESTU
+                    </h2>
+                    <span class="h-1 flex-1 bg-spidey-gold rounded-full"></span>
+                </div>
+
+                <div class="bg-white text-spidey-ink p-6 sm:p-8 comic-panel bg-halftone-dark">
+                    <form id="rsvp-form" class="space-y-4 mb-8">
+                        <div>
+                            <label for="rsvp-name" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+                                Nama Anda
+                            </label>
+                            <input type="text" id="rsvp-name" required placeholder="Contoh: Om Budi & Keluarga" 
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-spidey-ink bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-spidey-red font-medium text-sm">
+                        </div>
+
+                        <div>
+                            <label for="rsvp-status" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+                                Konfirmasi Kehadiran
+                            </label>
+                            <select id="rsvp-status" class="w-full px-4 py-3 rounded-xl border-2 border-spidey-ink bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-spidey-red font-semibold text-sm">
+                                <option value="Hadir">InsyaAllah Hadir</option>
+                                <option value="Tidak Hadir">Maaf, Belum Bisa Hadir</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="rsvp-message" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+                                Ucapan & Doa untuk Jagoan
+                            </label>
+                            <textarea id="rsvp-message" rows="3" required placeholder="Tulis doa terbaik untuk sang jagoan..." 
+                                      class="w-full px-4 py-3 rounded-xl border-2 border-spidey-ink bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-spidey-red font-medium text-sm"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-spidey-red hover:bg-red-600 text-white font-comic text-xl tracking-wider py-3.5 px-6 rounded-xl border-3 border-spidey-ink shadow-comic-sm transition-transform active:translate-y-0.5 cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>KIRIM UCAPAN HEROIK</span>
+                        </button>
+                    </form>
+
+                    <!-- Daftar Ucapan Tersimpan -->
+                    <div class="border-t-2 border-dashed border-slate-300 pt-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-comic text-xl text-spidey-navy tracking-wide">
+                                DAFTAR DOA TAMU (<span id="wishes-count">0</span>)
+                            </h3>
+                            <span class="text-xs font-semibold text-slate-500">Terbaru di atas</span>
+                        </div>
+                        <div id="wishes-list" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                            <!-- Item ucapan dirender lewat JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 7: KADO DIGITAL / AMPLOP ONLINE -->
+            <section id="section-kado" class="scroll-mt-6">
+                <div class="flex items-center justify-center gap-3 mb-5">
+                    <span class="h-1 flex-1 bg-spidey-red rounded-full"></span>
+                    <h2 class="font-comic text-3xl sm:text-4xl text-spidey-gold tracking-wider comic-text-stroke-sm">
+                        TANDA KASIH / KADO DIGITAL
+                    </h2>
+                    <span class="h-1 flex-1 bg-spidey-red rounded-full"></span>
+                </div>
+
+                <div class="bg-gradient-to-br from-spidey-blue to-spidey-navy p-6 sm:p-8 comic-panel text-center">
+                    <p class="text-slate-200 text-xs sm:text-sm max-w-lg mx-auto mb-6 leading-relaxed">
+                        Doa restu Bapak/Ibu/Saudara/i merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya melalui rekening berikut:
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto">
+                        <!-- Kartu Bank 1 -->
+                        <div class="bg-white text-spidey-ink p-5 rounded-2xl border-3 border-spidey-ink shadow-comic-sm text-left relative overflow-hidden">
+                            <div class="flex items-center justify-between mb-3">
+                                <span id="bank1-name-display" class="font-comic text-2xl text-spidey-blue tracking-wide">BANK BCA</span>
+                                <i class="fa-solid fa-building-columns text-spidey-red text-xl"></i>
+                            </div>
+                            <p class="text-xs text-slate-500 font-semibold">Nomor Rekening:</p>
+                            <p id="bank1-number-display" class="font-extrabold text-lg sm:text-xl tracking-wider text-spidey-ink my-0.5">
+                                1234567890
+                            </p>
+                            <p class="text-xs font-bold text-slate-700 mb-4">
+                                a.n. <span id="bank1-holder-display">Hendra Wijaya</span>
+                            </p>
+                            <button onclick="copyAccountNumber('bank1-number-display', event)" class="w-full bg-spidey-gold hover:bg-yellow-300 text-spidey-ink font-bold text-xs py-2.5 px-4 rounded-xl border-2 border-spidey-ink flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Salin Nomor Rekening</span>
+                            </button>
+                        </div>
+
+                        <!-- Kartu E-Wallet / Bank 2 -->
+                        <div class="bg-white text-spidey-ink p-5 rounded-2xl border-3 border-spidey-ink shadow-comic-sm text-left relative overflow-hidden">
+                            <div class="flex items-center justify-between mb-3">
+                                <span id="bank2-name-display" class="font-comic text-2xl text-spidey-red tracking-wide">GOPAY / DANA</span>
+                                <i class="fa-solid fa-wallet text-spidey-blue text-xl"></i>
+                            </div>
+                            <p class="text-xs text-slate-500 font-semibold">Nomor E-Wallet:</p>
+                            <p id="bank2-number-display" class="font-extrabold text-lg sm:text-xl tracking-wider text-spidey-ink my-0.5">
+                                081234567890
+                            </p>
+                            <p class="text-xs font-bold text-slate-700 mb-4">
+                                a.n. <span id="bank2-holder-display">Siti Rahmawati</span>
+                            </p>
+                            <button onclick="copyAccountNumber('bank2-number-display', event)" class="w-full bg-spidey-gold hover:bg-yellow-300 text-spidey-ink font-bold text-xs py-2.5 px-4 rounded-xl border-2 border-spidey-ink flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Salin Nomor E-Wallet</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PENUTUP -->
+            <footer class="text-center pt-4 pb-6 text-slate-300 text-xs sm:text-sm space-y-2">
+                <p class="font-comic text-xl text-spidey-gold tracking-wider">
+                    WASSALAMU'ALAIKUM WR. WB.
+                </p>
+                <p>Kami yang berbahagia,</p>
+                <p id="footer-family-name" class="font-bold text-white text-base">
+                    Keluarga Besar Bapak Hendra Wijaya & Ibu Siti Rahmawati
+                </p>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- TOMBOL FLOATING: AUDIO WIDGET & EDIT       -->
+    <!-- ========================================== -->
+    <div id="floating-controls" class="fixed bottom-20 right-4 z-40 flex flex-col items-end gap-2.5">
+        <!-- Tombol Edit Data Undangan -->
+        <button onclick="toggleEditModal(true)" title="Edit Foto, Lagu & Data Undangan" class="group flex items-center gap-2 bg-spidey-gold hover:bg-yellow-300 text-spidey-ink font-bold text-xs px-3.5 py-2.5 rounded-full border-3 border-spidey-ink shadow-comic-sm transition-transform hover:scale-105 cursor-pointer">
+            <i class="fa-solid fa-pen-to-square text-base"></i>
+            <span class="hidden sm:inline">Edit Undangan</span>
+        </button>
+
+        <!-- Widget Pemutar Musik Melayang -->
+        <div id="audio-widget" class="flex items-center gap-2.5 bg-spidey-ink/95 text-white pl-3 pr-2 py-1.5 rounded-full border-3 border-spidey-red shadow-comic-sm max-w-[230px]">
+            <div id="audio-eq" class="flex items-end gap-0.5 h-4 shrink-0">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+            </div>
+            <div class="overflow-hidden text-left">
+                <p id="active-song-title" class="text-[11px] font-bold text-spidey-gold truncate leading-tight">
+                    Tema Superhero
+                </p>
+                <p id="active-song-status" class="text-[9px] text-slate-400 leading-tight">
+                    Klik play untuk musik
+                </p>
+            </div>
+            <button id="audio-toggle-btn" onclick="toggleAudio()" title="Putar / Jeda Musik" class="w-9 h-9 rounded-full bg-spidey-red hover:bg-red-600 text-white border-2 border-spidey-ink flex items-center justify-center shrink-0 transition-transform active:scale-95 cursor-pointer">
+                <i id="audio-icon" class="fa-solid fa-play text-xs ml-0.5"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- BOTTOM NAVIGATION BAR (MOBILE-FIRST)       -->
+    <!-- ========================================== -->
+    <!-- LIGHTBOX PRATINJAU FOTO GALERI KOMIK        -->
+    <!-- ========================================== -->
+    <div id="gallery-lightbox" onclick="closeLightbox(event)" class="hidden fixed inset-0 z-[70] bg-spidey-ink/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="relative bg-white text-spidey-ink p-3 sm:p-4 rounded-2xl border-4 border-spidey-ink shadow-comic max-w-lg w-full">
+            <button onclick="closeLightbox()" class="absolute -top-4 -right-4 w-10 h-10 rounded-full bg-spidey-red text-white border-3 border-spidey-ink shadow-comic-sm flex items-center justify-center font-bold cursor-pointer hover:scale-105">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="rounded-xl overflow-hidden border-3 border-spidey-ink bg-spidey-navy aspect-square sm:aspect-[4/3] flex items-center justify-center">
+                <img id="lightbox-img" src="" alt="Pratinjau Foto" class="w-full h-full object-contain">
+            </div>
+            <div class="mt-3 flex items-center justify-between gap-2 bg-spidey-gold px-4 py-2 rounded-xl border-2 border-spidey-ink">
+                <span id="lightbox-caption" class="font-comic text-xl text-spidey-ink tracking-wide">
+                    Momen Sang Jagoan
+                </span>
+                <span class="text-xs font-extrabold uppercase px-2 py-0.5 bg-spidey-red text-white rounded border border-spidey-ink">
+                    SPIDEY PANEL
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL KUSTOMISASI CEPAT (BERTAB LENGKAP)   -->
+    <!-- ========================================== -->
+    <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-spidey-ink/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white text-spidey-ink w-full max-w-2xl rounded-2xl border-4 border-spidey-ink shadow-comic flex flex-col my-auto max-h-[92vh] overflow-hidden">
+            
+            <!-- Header Modal -->
+            <div class="flex items-center justify-between bg-spidey-navy text-white px-5 py-3.5 border-b-3 border-spidey-ink shrink-0">
+                <h3 class="font-comic text-2xl text-spidey-gold tracking-wider flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-spidey-red"></i>
+                    <span>EDITOR UNDANGAN SPIDER-MAN</span>
+                </h3>
+                <button onclick="toggleEditModal(false)" class="w-8 h-8 rounded-lg bg-spidey-red hover:bg-red-600 text-white border-2 border-spidey-ink flex items-center justify-center font-bold cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Navigasi Tab Editor -->
+            <div class="grid grid-cols-4 bg-slate-100 border-b-3 border-spidey-ink p-1.5 gap-1.5 shrink-0 text-xs sm:text-sm font-bold">
+                <button type="button" onclick="switchEditorTab('acara')" id="tab-btn-acara" class="editor-tab-btn py-2 px-2 rounded-xl border-2 border-spidey-ink bg-spidey-red text-white shadow-comic-sm flex items-center justify-center gap-1.5 cursor-pointer transition-all">
+                    <i class="fa-solid fa-calendar-day"></i>
+                    <span>Data & Acara</span>
+                </button>
+                <button type="button" onclick="switchEditorTab('foto')" id="tab-btn-foto" class="editor-tab-btn py-2 px-2 rounded-xl border-2 border-transparent text-slate-700 hover:bg-white flex items-center justify-center gap-1.5 cursor-pointer transition-all">
+                    <i class="fa-solid fa-camera-retro"></i>
+                    <span>Foto & Galeri</span>
+                </button>
+                <button type="button" onclick="switchEditorTab('lagu')" id="tab-btn-lagu" class="editor-tab-btn py-2 px-2 rounded-xl border-2 border-transparent text-slate-700 hover:bg-white flex items-center justify-center gap-1.5 cursor-pointer transition-all">
+                    <i class="fa-solid fa-music"></i>
+                    <span>Lagu / Musik</span>
+                </button>
+                <button type="button" onclick="switchEditorTab('amplop')" id="tab-btn-amplop" class="editor-tab-btn py-2 px-2 rounded-xl border-2 border-transparent text-slate-700 hover:bg-white flex items-center justify-center gap-1.5 cursor-pointer transition-all">
+                    <i class="fa-solid fa-gift"></i>
+                    <span>Amplop Digital</span>
+                </button>
+            </div>
+
+            <!-- Isi Form Editor -->
+            <form id="customizer-form" class="flex-1 overflow-y-auto p-5 space-y-4 text-sm">
+                
+                <!-- TAB 1: DATA & ACARA -->
+                <div id="tab-panel-acara" class="editor-tab-panel space-y-3.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Nama Lengkap Anak</label>
+                            <input type="text" id="edit-child-name" class="w-full px-3 py-2 rounded-xl border-2 border-spidey-ink bg-slate-50 focus:bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Nama Panggilan</label>
+                            <input type="text" id="edit-nickname" class="w-full px-3 py-2 rounded-xl border-2 border-spidey-ink bg-slate-50 focus:bg-white">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Nama Kedua Orang Tua</label>
+                        <input type="text" id="edit-parents" class="w-full px-3 py-2 rounded-xl border-2 border-spidey-ink bg-slate-50 focus:bg-white">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Tanggal & Jam Mulai (Countdown)</label>
+                            <input type="datetime-local" id="edit-datetime" class="w-full px-3 py-2 rounded-xl border-2 border-spidey-ink bg-slate-50 focus:bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Teks Waktu Acara</label>
+                            <input type="text" id="edit-time-text" class="w-full px-3 py-2 rounded-xl border-2 border-spidey-ink bg-slate-50 focus:bg-white">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Nama Gedung / Tempat Acara</label>
+                        <input type="text" id="edit-venue" class="w-full px-3 py-2 rounded-xl border-2 border-spidey-ink bg-slate-50 focus:bg-white">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Alamat Lengkap</label>
+                        <textarea id="edit-address" rows="2" class="w-full px-3 py-2 rounded-xl border-2 border-spidey-ink bg-slate-50 focus:bg-white"></textarea>
+                    </div>
+                </div>
+
+                <!-- TAB 2: FOTO & GALERI -->
+                <div id="tab-panel-foto" class="editor-tab-panel hidden space-y-5">
+                    
+                    <!-- Sub-bagian Foto Profil Utama Anak -->
+                    <div class="bg-slate-50 p-4 rounded-2xl border-2 border-spidey-ink space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-comic text-xl text-spidey-navy tracking-wide">1. FOTO PROFIL UTAMA JAGOAN</h4>
+                            <button type="button" onclick="resetProfilePhotoToDefault()" class="text-xs font-bold bg-spidey-gold hover:bg-yellow-300 px-2.5 py-1 rounded-lg border-2 border-spidey-ink cursor-pointer">
+                                <i class="fa-solid fa-mask mr-1"></i>Avatar Default
+                            </button>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-center gap-4">
+                            <img id="edit-profile-preview" src="" alt="Preview Foto Utama" class="w-24 h-24 rounded-xl object-cover border-3 border-spidey-ink bg-spidey-navy shrink-0">
+                            <div class="flex-1 w-full space-y-2">
+                                <div>
+                                    <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Upload Foto dari HP / Komputer (Otomatis Kompresi):</label>
+                                    <input type="file" id="edit-profile-file" accept="image/*" onchange="handleProfilePhotoUpload(event)" class="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-2 file:border-spidey-ink file:bg-spidey-red file:text-white file:font-bold cursor-pointer">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Atau Tempel URL Gambar Eksternal:</label>
+                                    <input type="url" id="edit-profile-url" oninput="handleProfileUrlInput(this.value)" placeholder="https://contoh.com/foto-anak.jpg" class="w-full px-3 py-1.5 rounded-lg border-2 border-spidey-ink text-xs bg-white">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub-bagian Galeri Foto (Hingga 6 Slot) -->
+                    <div class="bg-slate-50 p-4 rounded-2xl border-2 border-spidey-ink space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h4 class="font-comic text-xl text-spidey-navy tracking-wide">2. GALERI MOMEN SANG JAGOAN (<span id="editor-gallery-count">3</span>/6)</h4>
+                                <p class="text-[11px] text-slate-500">Upload foto langsung atau masukkan URL beserta keterangan komiknya.</p>
+                            </div>
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="resetGalleryToDefault()" class="text-xs font-bold bg-slate-200 hover:bg-slate-300 px-2.5 py-1.5 rounded-lg border-2 border-spidey-ink cursor-pointer">
+                                    Ilustrasi Bawaan
+                                </button>
+                                <button type="button" id="btn-add-gallery-slot" onclick="addGallerySlot()" class="text-xs font-bold bg-spidey-gold hover:bg-yellow-300 px-3 py-1.5 rounded-lg border-2 border-spidey-ink cursor-pointer">
+                                    <i class="fa-solid fa-plus mr-1"></i>Tambah Foto
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="editor-gallery-list" class="space-y-3">
+                            <!-- Slot editor foto galeri dirender lewat JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: LAGU / MUSIK LATAR -->
+                <div id="tab-panel-lagu" class="editor-tab-panel hidden space-y-4">
+                    <div class="bg-slate-50 p-4 rounded-2xl border-2 border-spidey-ink space-y-3">
+                        <h4 class="font-comic text-xl text-spidey-navy tracking-wide">PILIH SUMBER MUSIK LATAR UNDANGAN</h4>
+                        
+                        <!-- Pilihan Mode Audio -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="audio-mode" value="synth" onchange="switchAudioModeUI('synth')" class="peer sr-only">
+                                <div class="p-3 rounded-xl border-2 border-spidey-ink bg-white peer-checked:bg-spidey-red peer-checked:text-white transition-colors text-center">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-lg mb-1"></i>
+                                    <p class="font-bold text-xs">1. Tema Superhero</p>
+                                    <p class="text-[10px] opacity-80">Melodi Bawaan</p>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="audio-mode" value="upload" onchange="switchAudioModeUI('upload')" class="peer sr-only">
+                                <div class="p-3 rounded-xl border-2 border-spidey-ink bg-white peer-checked:bg-spidey-red peer-checked:text-white transition-colors text-center">
+                                    <i class="fa-solid fa-file-audio text-lg mb-1"></i>
+                                    <p class="font-bold text-xs">2. Upload MP3/WAV</p>
+                                    <p class="text-[10px] opacity-80">Simpan Permanen</p>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="audio-mode" value="url" onchange="switchAudioModeUI('url')" class="peer sr-only">
+                                <div class="p-3 rounded-xl border-2 border-spidey-ink bg-white peer-checked:bg-spidey-red peer-checked:text-white transition-colors text-center">
+                                    <i class="fa-solid fa-link text-lg mb-1"></i>
+                                    <p class="font-bold text-xs">3. URL Lagu (.mp3)</p>
+                                    <p class="text-[10px] opacity-80">Link Eksternal</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Judul Lagu Tampil di Widget -->
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Judul Lagu yang Ditampilkan</label>
+                            <input type="text" id="edit-song-title" placeholder="Contoh: Spider-Man Heroic Theme" class="w-full px-3 py-2 rounded-xl border-2 border-spidey-ink bg-white">
+                        </div>
+
+                        <!-- Panel Mode 1: Synth -->
+                        <div id="audio-config-synth" class="p-3 rounded-xl bg-blue-50 border-2 border-spidey-blue text-xs text-spidey-navy">
+                            <i class="fa-solid fa-circle-info text-spidey-blue mr-1"></i>
+                            Menggunakan melodi sintetis ceria & heroik bawaan (Web Audio / Tone.js). Ringan dan langsung berbunyi tanpa perlu koneksi file audio eksternal.
+                        </div>
+
+                        <!-- Panel Mode 2: Upload MP3 -->
+                        <div id="audio-config-upload" class="hidden p-3.5 rounded-xl bg-amber-50 border-2 border-spidey-ink space-y-2">
+                            <label class="block text-xs font-extrabold uppercase text-slate-700">Pilih File Lagu (MP3 / WAV / OGG):</label>
+                            <input type="file" id="edit-audio-file" accept="audio/*" onchange="handleAudioFileUpload(event)" class="w-full text-xs file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-2 file:border-spidey-ink file:bg-spidey-gold file:font-bold cursor-pointer">
+                            <p id="uploaded-audio-status" class="text-xs font-semibold text-emerald-700">
+                                Belum ada file lagu diunggah.
+                            </p>
+                        </div>
+
+                        <!-- Panel Mode 3: URL Eksternal -->
+                        <div id="audio-config-url" class="hidden p-3.5 rounded-xl bg-slate-100 border-2 border-spidey-ink space-y-2">
+                            <label class="block text-xs font-extrabold uppercase text-slate-700">URL Langsung File Audio (.mp3 / .ogg):</label>
+                            <input type="url" id="edit-audio-url" placeholder="https://contoh.com/lagu-khitan.mp3" class="w-full px-3 py-2 rounded-xl border-2 border-spidey-ink bg-white text-xs">
+                        </div>
+
+                        <!-- Tombol Tes Putar Lagu -->
+                        <div class="pt-1 flex items-center gap-2">
+                            <button type="button" onclick="testPreviewAudio()" class="bg-spidey-navy hover:bg-spidey-blue text-white font-bold text-xs py-2.5 px-4 rounded-xl border-2 border-spidey-ink shadow-comic-sm flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-play text-spidey-gold"></i>
+                                <span>Tes Putar Lagu Sekarang</span>
+                            </button>
+                            <button type="button" onclick="stopAllAudio()" class="bg-slate-200 hover:bg-slate-300 text-spidey-ink font-bold text-xs py-2.5 px-3.5 rounded-xl border-2 border-spidey-ink cursor-pointer">
+                                <i class="fa-solid fa-stop"></i> Stop
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: AMPLOP DIGITAL -->
+                <div id="tab-panel-amplop" class="editor-tab-panel hidden space-y-4">
+                    <div class="bg-slate-50 p-4 rounded-2xl border-2 border-spidey-ink space-y-2.5">
+                        <h4 class="font-comic text-xl text-spidey-blue tracking-wide">REKENING BANK UTAMA</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Nama Bank</label>
+                                <input type="text" id="edit-bank1-name" placeholder="BANK BCA" class="w-full px-3 py-2 rounded-xl border-2 border-spidey-ink bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Nomor Rekening</label>
+                                <input type="text" id="edit-bank1-num" placeholder="1234567890" class="w-full px-3 py-2 rounded-xl border-2 border-spidey-ink bg-white">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Atas Nama (Pemilik Rekening)</label>
+                            <input type="text" id="edit-bank1-holder" placeholder="Hendra Wijaya" class="w-full px-3 py-2 rounded-xl border-2 border-spidey-ink bg-white">
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-2xl border-2 border-spidey-ink space-y-2.5">
+                        <h4 class="font-comic text-xl text-spidey-red tracking-wide">E-WALLET / REKENING KEDUA</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Nama E-Wallet / Bank</label>
+                                <input type="text" id="edit-bank2-name" placeholder="GOPAY / DANA" class="w-full px-3 py-2 rounded-xl border-2 border-spidey-ink bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Nomor HP / Rekening</label>
+                                <input type="text" id="edit-bank2-num" placeholder="081234567890" class="w-full px-3 py-2 rounded-xl border-2 border-spidey-ink bg-white">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Atas Nama</label>
+                            <input type="text" id="edit-bank2-holder" placeholder="Siti Rahmawati" class="w-full px-3 py-2 rounded-xl border-2 border-spidey-ink bg-white">
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+
+            <!-- Footer Modal (Tombol Simpan & Reset) -->
+            <div class="flex items-center justify-between gap-2 bg-slate-100 px-5 py-3.5 border-t-3 border-spidey-ink shrink-0">
+                <button type="button" onclick="resetDefaultData()" class="px-4 py-2.5 rounded-xl border-2 border-spidey-ink bg-white hover:bg-slate-200 font-bold text-xs cursor-pointer">
+                    <i class="fa-solid fa-rotate-left mr-1"></i>Reset Default
+                </button>
+                <button type="submit" form="customizer-form" class="bg-spidey-red hover:bg-red-600 text-white font-comic text-xl tracking-wider py-2 px-6 rounded-xl border-3 border-spidey-ink shadow-comic-sm cursor-pointer">
+                    <i class="fa-solid fa-floppy-disk mr-1.5"></i>SIMPAN PERUBAHAN
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TOAST NOTIFICATION (PENGGANTI ALERT)       -->
+    <!-- ========================================== -->
+    <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-all duration-300 -translate-y-4">
+        <div class="bg-spidey-gold text-spidey-ink font-bold text-xs sm:text-sm px-5 py-3 rounded-full border-3 border-spidey-ink shadow-comic flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-spidey-red text-base"></i>
+            <span id="toast-message">Berhasil disalin!</span>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT LOGIKA INTERAKTIF               -->
+    <!-- ========================================== -->
+    <script>
+        // ==========================================
+        // 0. DEFAULT ILUSTRASI SVG & DATA UNDANGAN
+        // ==========================================
+        const DEFAULT_SPIDEY_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+                <rect width="300" height="300" fill="#0B1D3A"/>
+                <circle cx="150" cy="150" r="130" fill="#D91E2A" stroke="#090D16" stroke-width="8"/>
+                <path d="M150 20 V280 M20 150 H280 M58 58 L242 242 M242 58 L58 242" stroke="#090D16" stroke-width="3" opacity="0.45"/>
+                <circle cx="150" cy="150" r="55" fill="none" stroke="#090D16" stroke-width="3" opacity="0.45"/>
+                <circle cx="150" cy="150" r="95" fill="none" stroke="#090D16" stroke-width="3" opacity="0.45"/>
+                <path d="M72 132 C82 106, 126 118, 140 160 C114 176, 75 164, 72 132 Z" fill="#FFFFFF" stroke="#090D16" stroke-width="8"/>
+                <path d="M228 132 C218 106, 174 118, 160 160 C186 176, 225 164, 228 132 Z" fill="#FFFFFF" stroke="#090D16" stroke-width="8"/>
+            </svg>
+        `);
+
+        function createDefaultGallerySVG(badgeText, bgHex, accentHex, iconType) {
+            return "data:image/svg+xml;utf8," + encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+                    <rect width="400" height="400" fill="${bgHex}"/>
+                    <g stroke="#ffffff" stroke-opacity="0.14" stroke-width="2" fill="none">
+                        <path d="M200 0 V400 M0 200 H400 M0 0 L400 400 M400 0 L0 400"/>
+                        <circle cx="200" cy="200" r="65"/>
+                        <circle cx="200" cy="200" r="130"/>
+                        <circle cx="200" cy="200" r="195"/>
+                    </g>
+                    <circle cx="200" cy="180" r="78" fill="${accentHex}" stroke="#090D16" stroke-width="7"/>
+                    <path d="M155 170 C162 154, 188 162, 195 186 C178 196, 156 188, 155 170 Z" fill="#FFFFFF" stroke="#090D16" stroke-width="5"/>
+                    <path d="M245 170 C238 154, 212 162, 205 186 C222 196, 244 188, 245 170 Z" fill="#FFFFFF" stroke="#090D16" stroke-width="5"/>
+                    <rect x="65" y="295" width="270" height="46" rx="12" fill="#F5C518" stroke="#090D16" stroke-width="5"/>
+                    <text x="200" y="325" font-family="sans-serif" font-weight="900" font-size="20" fill="#090D16" text-anchor="middle">${badgeText}</text>
+                </svg>
+            `);
+        }
+
+        const defaultGalleryItems = [
+            {
+                image: createDefaultGallerySVG("SIAP BERAKSI!", "#1D3557", "#D91E2A"),
+                caption: "Persiapan Sang Jagoan"
+            },
+            {
+                image: createDefaultGallerySVG("GAYA SPIDEY!", "#D91E2A", "#0B1D3A"),
+                caption: "Latihan Gaya Spider-Man"
+            },
+            {
+                image: createDefaultGallerySVG("ANAK SHOLEH!", "#0B1D3A", "#D91E2A"),
+                caption: "Kebanggaan Ayah & Bunda"
+            }
+        ];
+
+        // 1. DATA DEFAULT UNDANGAN
+        const defaultInvitationData = {
+            childName: "Muhammad Al-Fatih",
+            nickname: "Fatih",
+            parents: "Bapak Hendra Wijaya & Ibu Siti Rahmawati",
+            eventDateISO: "2026-12-27T09:00",
+            timeText: "Pukul 09.00 WIB - Selesai",
+            venue: "Gedung Graha Batununggal Indah",
+            address: "Jl. Batununggal Indah Raya No. 45, Mengger, Kec. Bandung Kidul, Kota Bandung, Jawa Barat 40266",
+            photoUrl: DEFAULT_SPIDEY_AVATAR,
+            gallery: JSON.parse(JSON.stringify(defaultGalleryItems)),
+            audioMode: "synth", // 'synth' | 'upload' | 'url'
+            songTitle: "Tema Superhero Spider-Man",
+            audioUrl: "",
+            uploadedFileName: "",
+            bank1Name: "BANK BCA",
+            bank1Number: "1234567890",
+            bank1Holder: "Hendra Wijaya",
+            bank2Name: "GOPAY / DANA",
+            bank2Number: "081234567890",
+            bank2Holder: "Siti Rahmawati"
+        };
+
+        let savedData = JSON.parse(localStorage.getItem('spidey_khitan_data')) || {};
+        let invitationData = {
+            ...defaultInvitationData,
+            ...savedData,
+            gallery: Array.isArray(savedData.gallery) && savedData.gallery.length > 0
+                ? savedData.gallery
+                : JSON.parse(JSON.stringify(defaultGalleryItems))
+        };
+
+        // Draft sementara saat user mengedit foto/galeri di dalam modal
+        let draftProfilePhoto = invitationData.photoUrl;
+        let draftGallery = [];
+        let pendingUploadedAudioBlob = null;
+        let pendingUploadedAudioName = "";
+
+        // Ucapan Awal Contoh
+        const defaultWishes = [
+            {
+                name: "Om Andi & Tante Rina",
+                status: "Hadir",
+                message: "Selamat khitan jagoan Fatih! Semoga lekas sembuh, makin sholeh, pemberani kayak Spider-Man, dan jadi kebanggaan ayah bunda.",
+                time: "Baru saja"
+            },
+            {
+                name: "Keluarga Besar Pak RT 04",
+                status: "Hadir",
+                message: "Barakallah untuk ananda Muhammad Al-Fatih. Semoga menjadi anak yang berbakti dan sukses dunia akhirat.",
+                time: "1 jam lalu"
+            }
+        ];
+
+        let wishesData = JSON.parse(localStorage.getItem('spidey_khitan_wishes')) || defaultWishes;
+
+        // ==========================================
+        // 2. INDEXEDDB UNTUK PENYIMPANAN FILE MP3 PERMANEN
+        // ==========================================
+        const DB_NAME = "SpideyKhitanAudioDB";
+        const STORE_NAME = "audioFiles";
+
+        function openAudioDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open(DB_NAME, 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(STORE_NAME)) {
+                        db.createObjectStore(STORE_NAME);
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function saveAudioBlobToDB(blob) {
+            const db = await openAudioDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, "readwrite");
+                tx.objectStore(STORE_NAME).put(blob, "custom_bgm");
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function getAudioBlobFromDB() {
+            const db = await openAudioDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, "readonly");
+                const req = tx.objectStore(STORE_NAME).get("custom_bgm");
+                req.onsuccess = () => resolve(req.result || null);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function deleteAudioBlobFromDB() {
+            const db = await openAudioDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, "readwrite");
+                tx.objectStore(STORE_NAME).delete("custom_bgm");
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        // ==========================================
+        // 3. KOMPRESI GAMBAR OTOMATIS VIA CANVAS
+        // ==========================================
+        function compressImageFile(file, maxDimension = 650, quality = 0.78) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > height && width > maxDimension) {
+                            height = Math.round((height * maxDimension) / width);
+                            width = maxDimension;
+                        } else if (height >= width && height > maxDimension) {
+                            width = Math.round((width * maxDimension) / height);
+                            height = maxDimension;
+                        }
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = event.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // ==========================================
+        // 4. MESIN AUDIO MULTI-MODE (SYNTH / UPLOAD / URL)
+        // ==========================================
+        let isAudioPlaying = false;
+        let bgLoop = null;
+        let synth = null;
+        let htmlAudioPlayer = new Audio();
+        htmlAudioPlayer.loop = true;
+        let currentObjectURL = null;
+
+        async function initSynthEngine() {
+            if (synth) return;
+            await Tone.start();
+            synth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: "triangle" },
+                envelope: { attack: 0.05, decay: 0.2, sustain: 0.3, release: 0.8 }
+            }).toDestination();
+            synth.volume.value = -14;
+
+            const notes = [
+                { time: "0:0", note: "C4", dur: "8n" },
+                { time: "0:0:2", note: "G4", dur: "8n" },
+                { time: "0:1", note: "A4", dur: "4n" },
+                { time: "0:2", note: "G4", dur: "8n" },
+                { time: "0:2:2", note: "E4", dur: "8n" },
+                { time: "0:3", note: "G4", dur: "4n" },
+                { time: "1:0", note: "D4", dur: "8n" },
+                { time: "1:0:2", note: "A4", dur: "8n" },
+                { time: "1:1", note: "B4", dur: "4n" },
+                { time: "1:2", note: "G4", dur: "2n" }
+            ];
+
+            bgLoop = new Tone.Part((time, val) => {
+                synth.triggerAttackRelease(val.note, val.dur, time);
+            }, notes);
+            bgLoop.loop = true;
+            bgLoop.loopEnd = "2m";
+        }
+
+        function stopAllAudio() {
+            try {
+                if (Tone.Transport.state === "started") {
+                    Tone.Transport.pause();
+                }
+            } catch (e) {}
+            htmlAudioPlayer.pause();
+            isAudioPlaying = false;
+            updateAudioWidgetUI();
+        }
+
+        async function playActiveAudio(overrideConfig = null) {
+            stopAllAudio();
+            const mode = overrideConfig ? overrideConfig.mode : invitationData.audioMode;
+
+            try {
+                if (mode === "upload") {
+                    let blob = overrideConfig && overrideConfig.blob ? overrideConfig.blob : await getAudioBlobFromDB();
+                    if (!blob) {
+                        showToast("File audio belum tersedia, beralih ke tema bawaan.");
+                        return playActiveAudio({ mode: "synth" });
+                    }
+                    if (currentObjectURL) URL.revokeObjectURL(currentObjectURL);
+                    currentObjectURL = URL.createObjectURL(blob);
+                    htmlAudioPlayer.src = currentObjectURL;
+                    await htmlAudioPlayer.play();
+                    isAudioPlaying = true;
+                } else if (mode === "url") {
+                    const url = overrideConfig ? overrideConfig.url : invitationData.audioUrl;
+                    if (!url) {
+                        showToast("URL lagu kosong, beralih ke tema bawaan.");
+                        return playActiveAudio({ mode: "synth" });
+                    }
+                    htmlAudioPlayer.src = url;
+                    await htmlAudioPlayer.play();
+                    isAudioPlaying = true;
+                } else {
+                    await initSynthEngine();
+                    Tone.Transport.start();
+                    bgLoop.start(0);
+                    isAudioPlaying = true;
+                }
+            } catch (err) {
+                console.warn("Gagal memutar audio:", err);
+                isAudioPlaying = false;
+                showToast("Gagal memutar file/URL lagu. Pastikan format audio valid.");
+            }
+            updateAudioWidgetUI();
+        }
+
+        function updateAudioWidgetUI() {
+            const icon = document.getElementById('audio-icon');
+            const eq = document.getElementById('audio-eq');
+            const titleEl = document.getElementById('active-song-title');
+            const statusEl = document.getElementById('active-song-status');
+
+            titleEl.textContent = invitationData.songTitle || "Tema Superhero";
+
+            if (isAudioPlaying) {
+                icon.className = "fa-solid fa-pause text-xs";
+                eq.classList.add('eq-playing');
+                statusEl.textContent = "Sedang diputar...";
+            } else {
+                icon.className = "fa-solid fa-play text-xs ml-0.5";
+                eq.classList.remove('eq-playing');
+                statusEl.textContent = "Musik dijeda";
+            }
+        }
+
+        function playWebThwipSound() {
+            try {
+                if (Tone.context.state !== 'running') return;
+                const noise = new Tone.NoiseSynth({
+                    noise: { type: "white" },
+                    envelope: { attack: 0.005, decay: 0.12, sustain: 0 }
+                }).toDestination();
+                noise.volume.value = -16;
+                noise.triggerAttackRelease("16n");
+            } catch (e) {}
+        }
+
+        async function toggleAudio() {
+            if (!isAudioPlaying) {
+                await playActiveAudio();
+                if (isAudioPlaying) showToast(`Memutar: ${invitationData.songTitle}`);
+            } else {
+                stopAllAudio();
+                showToast("Musik latar dijeda");
+            }
+        }
+
+        // 5. EFEK VISUAL TEMBAKAN JARING SAAT KLIK
+        function shootWebEffect(event) {
+            if (!event) return;
+            playWebThwipSound();
+
+            const x = event.clientX || (event.touches && event.touches[0].clientX) || window.innerWidth / 2;
+            const y = event.clientY || (event.touches && event.touches[0].clientY) || window.innerHeight / 2;
+
+            const webEl = document.createElement('div');
+            webEl.className = 'web-shot-overlay';
+            webEl.style.left = `${x}px`;
+            webEl.style.top = `${y}px`;
+            webEl.innerHTML = `
+                <svg width="110" height="110" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="12" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <circle cx="50" cy="50" r="26" stroke="#FFFFFF" stroke-width="2"/>
+                    <circle cx="50" cy="50" r="42" stroke="#F5C518" stroke-width="2" stroke-dasharray="6 4"/>
+                    <path d="M50 5 L50 95 M5 50 L95 50 M18 18 L82 82 M82 18 L18 82" stroke="#FFFFFF" stroke-width="2"/>
+                </svg>
+            `;
+            document.body.appendChild(webEl);
+            setTimeout(() => webEl.remove(), 600);
+        }
+
+        // 6. BUKA UNDANGAN DARI SAMPUL
+        async function openInvitation(event) {
+            shootWebEffect(event);
+            const cover = document.getElementById('cover-screen');
+            const main = document.getElementById('main-content');
+            const nav = document.getElementById('bottom-nav');
+
+            cover.classList.add('opened');
+            main.classList.remove('hidden');
+            nav.classList.remove('hidden');
+
+            await playActiveAudio();
+        }
+
+        // 7. FORMAT TANGGAL & RENDER SELURUH UI UNDANGAN
+        function formatIndonesianDate(isoString) {
+            const dateObj = new Date(isoString);
+            if (isNaN(dateObj.getTime())) return "Minggu, 27 Desember 2026";
+            const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+            return dateObj.toLocaleDateString('id-ID', options);
+        }
+
+        function renderGallerySection() {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = '';
+
+            invitationData.gallery.forEach((item, index) => {
+                const badgeColors = [
+                    'bg-spidey-gold text-spidey-ink',
+                    'bg-spidey-red text-white',
+                    'bg-spidey-blue text-white'
+                ];
+                const badgeClass = badgeColors[index % badgeColors.length];
+                const isLastOdd = (invitationData.gallery.length % 2 === 1) && (index === invitationData.gallery.length - 1);
+
+                const card = document.createElement('div');
+                card.className = `group relative bg-white p-2 comic-panel overflow-hidden aspect-square cursor-pointer ${isLastOdd ? 'col-span-2 sm:col-span-1' : ''}`;
+                card.onclick = (e) => {
+                    shootWebEffect(e);
+                    openLightbox(item.image, item.caption);
+                };
+
+                card.innerHTML = `
+                    <img src="${item.image}"
+                         onerror="this.src='${DEFAULT_SPIDEY_AVATAR}'"
+                         alt="${escapeHTML(item.caption)}"
+                         class="w-full h-full object-cover rounded-lg border-2 border-spidey-ink group-hover:scale-105 transition-transform duration-300">
+                    <span class="absolute bottom-3 left-3 right-3 truncate text-center ${badgeClass} font-comic text-xs sm:text-sm tracking-wide px-2.5 py-0.5 rounded border-2 border-spidey-ink shadow-comic-sm">
+                        ${escapeHTML(item.caption || 'MOMEN JAGOAN')}
+                    </span>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openLightbox(imgSrc, captionText) {
+            document.getElementById('lightbox-img').src = imgSrc;
+            document.getElementById('lightbox-caption').textContent = captionText || "Momen Sang Jagoan";
+            document.getElementById('gallery-lightbox').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('gallery-lightbox').classList.add('hidden');
+        }
+
+        function renderInvitationUI() {
+            const formattedDate = formatIndonesianDate(invitationData.eventDateISO);
+
+            // Cover & Header
+            document.getElementById('cover-child-name').textContent = invitationData.childName.toUpperCase();
+            document.getElementById('cover-date-preview').textContent = formattedDate;
+            document.getElementById('hero-child-name').textContent = invitationData.childName.toUpperCase();
+
+            // Profil
+            document.getElementById('profile-full-name').textContent = invitationData.childName;
+            document.getElementById('profile-nickname').textContent = invitationData.nickname;
+            document.getElementById('profile-parents').textContent = invitationData.parents;
+            document.getElementById('child-photo-img').src = invitationData.photoUrl || DEFAULT_SPIDEY_AVATAR;
+
+            // Acara
+            document.getElementById('event-date-text').textContent = formattedDate;
+            document.getElementById('event-time-text').textContent = invitationData.timeText;
+            document.getElementById('event-venue-text').textContent = invitationData.venue;
+            document.getElementById('event-address-text').textContent = invitationData.address;
+
+            // Link Google Maps & Google Calendar
+            const mapsQuery = encodeURIComponent(`${invitationData.venue}, ${invitationData.address}`);
+            document.getElementById('google-maps-link').href = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+
+            const startDate = new Date(invitationData.eventDateISO);
+            const endDate = new Date(startDate.getTime() + 3 * 60 * 60 * 1000);
+            const formatCal = (d) => d.toISOString().replace(/-|:|\.\d\d\d/g, "");
+            const calTitle = encodeURIComponent(`Walimatul Khitan ${invitationData.childName}`);
+            const calDetails = encodeURIComponent(`Undangan Tasyakuran Khitanan ${invitationData.childName} (${invitationData.parents})`);
+            const calLoc = encodeURIComponent(`${invitationData.venue}, ${invitationData.address}`);
+            document.getElementById('google-calendar-link').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calTitle}&dates=${formatCal(startDate)}/${formatCal(endDate)}&details=${calDetails}&location=${calLoc}`;
+
+            // Galeri
+            renderGallerySection();
+
+            // Widget Audio
+            updateAudioWidgetUI();
+
+            // Kado Digital
+            document.getElementById('bank1-name-display').textContent = invitationData.bank1Name;
+            document.getElementById('bank1-number-display').textContent = invitationData.bank1Number;
+            document.getElementById('bank1-holder-display').textContent = invitationData.bank1Holder;
+
+            document.getElementById('bank2-name-display').textContent = invitationData.bank2Name;
+            document.getElementById('bank2-number-display').textContent = invitationData.bank2Number;
+            document.getElementById('bank2-holder-display').textContent = invitationData.bank2Holder;
+
+            // Footer
+            document.getElementById('footer-family-name').textContent = `Keluarga Besar ${invitationData.parents}`;
+        }
+
+        // 8. COUNTDOWN TIMER REAL-TIME
+        function updateCountdown() {
+            const targetTime = new Date(invitationData.eventDateISO).getTime();
+            const now = new Date().getTime();
+            const diff = targetTime - now;
+
+            if (diff <= 0) {
+                document.getElementById('cd-days').textContent = "00";
+                document.getElementById('cd-hours').textContent = "00";
+                document.getElementById('cd-minutes').textContent = "00";
+                document.getElementById('cd-seconds').textContent = "00";
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        // 9. BUKU TAMU & UCAPAN (RSVP)
+        function renderWishes() {
+            const listEl = document.getElementById('wishes-list');
+            document.getElementById('wishes-count').textContent = wishesData.length;
+            listEl.innerHTML = '';
+
+            wishesData.forEach(item => {
+                const badgeColor = item.status === 'Hadir' 
+                    ? 'bg-emerald-100 text-emerald-800 border-emerald-400' 
+                    : 'bg-amber-100 text-amber-800 border-amber-400';
+                
+                const card = document.createElement('div');
+                card.className = 'bg-slate-50 p-3.5 rounded-xl border-2 border-spidey-ink';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="font-bold text-sm text-spidey-navy">${escapeHTML(item.name)}</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${badgeColor}">
+                            ${escapeHTML(item.status)}
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-1">${escapeHTML(item.message)}</p>
+                    <span class="text-[10px] text-slate-400 font-medium">${escapeHTML(item.time)}</span>
+                `;
+                listEl.appendChild(card);
+            });
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str || '';
+            return div.innerHTML;
+        }
+
+        document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('rsvp-name');
+            const statusInput = document.getElementById('rsvp-status');
+            const messageInput = document.getElementById('rsvp-message');
+
+            const newWish = {
+                name: nameInput.value.trim(),
+                status: statusInput.value,
+                message: messageInput.value.trim(),
+                time: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+            };
+
+            wishesData.unshift(newWish);
+            localStorage.setItem('spidey_khitan_wishes', JSON.stringify(wishesData));
+            renderWishes();
+
+            nameInput.value = '';
+            messageInput.value = '';
+            shootWebEffect(e);
+            showToast("Terima kasih! Ucapan & doa berhasil dikirim.");
+        });
+
+        // 10. COPY REKENING KE CLIPBOARD
+        function copyAccountNumber(elementId, event) {
+            shootWebEffect(event);
+            const textToCopy = document.getElementById(elementId).textContent.trim();
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Nomor ${textToCopy} berhasil disalin!`);
+            } catch (err) {
+                showToast("Gagal menyalin nomor.");
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 11. TOAST NOTIFICATION
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-4');
+            }, 2800);
+        }
+
+        // ==========================================
+        // 12. KONTROL PANEL EDITOR (TABS, FOTO & LAGU)
+        // ==========================================
+        function switchEditorTab(tabName) {
+            document.querySelectorAll('.editor-tab-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.editor-tab-btn').forEach(b => {
+                b.classList.remove('bg-spidey-red', 'text-white', 'border-spidey-ink', 'shadow-comic-sm');
+                b.classList.add('border-transparent', 'text-slate-700');
+            });
+
+            document.getElementById(`tab-panel-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            activeBtn.classList.remove('border-transparent', 'text-slate-700');
+            activeBtn.classList.add('bg-spidey-red', 'text-white', 'border-spidey-ink', 'shadow-comic-sm');
+        }
+
+        // --- Handler Foto Profil Utama ---
+        async function handleProfilePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            try {
+                const compressedDataUrl = await compressImageFile(file, 650, 0.8);
+                draftProfilePhoto = compressedDataUrl;
+                document.getElementById('edit-profile-preview').src = compressedDataUrl;
+                document.getElementById('edit-profile-url').value = '';
+                showToast("Foto utama berhasil dikompresi & siap disimpan.");
+            } catch (err) {
+                showToast("Gagal memproses gambar.");
+            }
+        }
+
+        function handleProfileUrlInput(urlVal) {
+            if (urlVal.trim() !== '') {
+                draftProfilePhoto = urlVal.trim();
+                document.getElementById('edit-profile-preview').src = draftProfilePhoto;
+            }
+        }
+
+        function resetProfilePhotoToDefault() {
+            draftProfilePhoto = DEFAULT_SPIDEY_AVATAR;
+            document.getElementById('edit-profile-preview').src = DEFAULT_SPIDEY_AVATAR;
+            document.getElementById('edit-profile-url').value = '';
+            document.getElementById('edit-profile-file').value = '';
+            showToast("Foto utama dikembalikan ke avatar Spider-Man.");
+        }
+
+        // --- Handler Galeri Foto (Hingga 6 Slot) ---
+        function renderEditorGalleryList() {
+            const container = document.getElementById('editor-gallery-list');
+            const countSpan = document.getElementById('editor-gallery-count');
+            const addBtn = document.getElementById('btn-add-gallery-slot');
+
+            countSpan.textContent = draftGallery.length;
+            addBtn.disabled = draftGallery.length >= 6;
+            addBtn.classList.toggle('opacity-50', draftGallery.length >= 6);
+
+            container.innerHTML = '';
+
+            draftGallery.forEach((item, idx) => {
+                const row = document.createElement('div');
+                row.className = 'bg-white p-3 rounded-xl border-2 border-spidey-ink flex flex-col sm:flex-row items-center gap-3';
+                const isUrlValue = item.image.startsWith('http') ? item.image : '';
+
+                row.innerHTML = `
+                    <img id="draft-gal-img-${idx}" src="${item.image}" alt="Slot ${idx + 1}" class="w-20 h-20 rounded-lg object-cover border-2 border-spidey-ink bg-spidey-navy shrink-0">
+                    <div class="flex-1 w-full space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-extrabold text-spidey-red uppercase">Panel Komik #${idx + 1}</span>
+                            ${draftGallery.length > 1 ? `
+                                <button type="button" onclick="removeGallerySlot(${idx})" class="text-[11px] font-bold text-red-600 hover:underline cursor-pointer">
+                                    <i class="fa-solid fa-trash-can mr-0.5"></i>Hapus
+                                </button>
+                            ` : ''}
+                        </div>
+                        <input type="text" value="${escapeHTML(item.caption)}" oninput="draftGallery[${idx}].caption = this.value" placeholder="Keterangan / Caption foto..." class="w-full px-2.5 py-1 rounded-lg border-2 border-spidey-ink text-xs font-semibold">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                            <input type="file" accept="image/*" onchange="handleGallerySlotFile(event, ${idx})" class="text-[11px] file:mr-2 file:py-1 file:px-2 file:rounded-md file:border file:border-spidey-ink file:bg-spidey-gold file:font-bold cursor-pointer">
+                            <input type="url" value="${escapeHTML(isUrlValue)}" oninput="handleGallerySlotUrl(this.value, ${idx})" placeholder="Atau URL gambar..." class="px-2 py-1 rounded-md border border-spidey-ink text-[11px]">
+                        </div>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        async function handleGallerySlotFile(event, index) {
+            const file = event.target.files[0];
+            if (!file) return;
+            try {
+                const compressed = await compressImageFile(file, 600, 0.75);
+                draftGallery[index].image = compressed;
+                document.getElementById(`draft-gal-img-${index}`).src = compressed;
+                showToast(`Foto Galeri #${index + 1} siap disimpan.`);
+            } catch (err) {
+                showToast("Gagal memproses foto galeri.");
+            }
+        }
+
+        function handleGallerySlotUrl(urlVal, index) {
+            if (urlVal.trim() !== '') {
+                draftGallery[index].image = urlVal.trim();
+                document.getElementById(`draft-gal-img-${index}`).src = urlVal.trim();
+            }
+        }
+
+        function addGallerySlot() {
+            if (draftGallery.length >= 6) {
+                showToast("Maksimal 6 foto di galeri.");
+                return;
+            }
+            const nextNum = draftGallery.length + 1;
+            draftGallery.push({
+                image: createDefaultGallerySVG(`AKSI #${nextNum}!`, "#1D3557", "#D91E2A"),
+                caption: `Momen Heroik #${nextNum}`
+            });
+            renderEditorGalleryList();
+        }
+
+        function removeGallerySlot(index) {
+            if (draftGallery.length <= 1) return;
+            draftGallery.splice(index, 1);
+            renderEditorGalleryList();
+        }
+
+        function resetGalleryToDefault() {
+            draftGallery = JSON.parse(JSON.stringify(defaultGalleryItems));
+            renderEditorGalleryList();
+            showToast("Galeri dikembalikan ke ilustrasi Spider-Man bawaan.");
+        }
+
+        // --- Handler Lagu / Audio Custom ---
+        function switchAudioModeUI(mode) {
+            document.getElementById('audio-config-synth').classList.toggle('hidden', mode !== 'synth');
+            document.getElementById('audio-config-upload').classList.toggle('hidden', mode !== 'upload');
+            document.getElementById('audio-config-url').classList.toggle('hidden', mode !== 'url');
+        }
+
+        function handleAudioFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            pendingUploadedAudioBlob = file;
+            pendingUploadedAudioName = file.name;
+            document.getElementById('uploaded-audio-status').textContent = `File siap disimpan: ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+            const titleInput = document.getElementById('edit-song-title');
+            if (!titleInput.value || titleInput.value === "Tema Superhero Spider-Man") {
+                titleInput.value = file.name.replace(/\.[^/.]+$/, "");
+            }
+        }
+
+        async function testPreviewAudio() {
+            const selectedMode = document.querySelector('input[name="audio-mode"]:checked').value;
+            if (selectedMode === 'upload') {
+                const blobToTest = pendingUploadedAudioBlob || await getAudioBlobFromDB();
+                if (!blobToTest) {
+                    showToast("Pilih file MP3/WAV terlebih dahulu.");
+                    return;
+                }
+                await playActiveAudio({ mode: 'upload', blob: blobToTest });
+            } else if (selectedMode === 'url') {
+                const urlVal = document.getElementById('edit-audio-url').value.trim();
+                if (!urlVal) {
+                    showToast("Masukkan URL file audio (.mp3) terlebih dahulu.");
+                    return;
+                }
+                await playActiveAudio({ mode: 'url', url: urlVal });
+            } else {
+                await playActiveAudio({ mode: 'synth' });
+            }
+        }
+
+        // --- Buka / Tutup Modal Editor ---
+        function toggleEditModal(show) {
+            const modal = document.getElementById('edit-modal');
+            if (show) {
+                // Tab 1: Data & Acara
+                document.getElementById('edit-child-name').value = invitationData.childName;
+                document.getElementById('edit-nickname').value = invitationData.nickname;
+                document.getElementById('edit-parents').value = invitationData.parents;
+                document.getElementById('edit-datetime').value = invitationData.eventDateISO;
+                document.getElementById('edit-time-text').value = invitationData.timeText;
+                document.getElementById('edit-venue').value = invitationData.venue;
+                document.getElementById('edit-address').value = invitationData.address;
+
+                // Tab 2: Foto & Galeri
+                draftProfilePhoto = invitationData.photoUrl || DEFAULT_SPIDEY_AVATAR;
+                document.getElementById('edit-profile-preview').src = draftProfilePhoto;
+                document.getElementById('edit-profile-url').value = draftProfilePhoto.startsWith('http') ? draftProfilePhoto : '';
+                document.getElementById('edit-profile-file').value = '';
+
+                draftGallery = JSON.parse(JSON.stringify(invitationData.gallery));
+                renderEditorGalleryList();
+
+                // Tab 3: Lagu / Musik
+                const modeRadio = document.querySelector(`input[name="audio-mode"][value="${invitationData.audioMode || 'synth'}"]`);
+                if (modeRadio) modeRadio.checked = true;
+                switchAudioModeUI(invitationData.audioMode || 'synth');
+                document.getElementById('edit-song-title').value = invitationData.songTitle || "Tema Superhero Spider-Man";
+                document.getElementById('edit-audio-url').value = invitationData.audioUrl || "";
+                pendingUploadedAudioBlob = null;
+                pendingUploadedAudioName = invitationData.uploadedFileName || "";
+                document.getElementById('uploaded-audio-status').textContent = invitationData.uploadedFileName
+                    ? `File tersimpan: ${invitationData.uploadedFileName}`
+                    : "Belum ada file lagu diunggah.";
+
+                // Tab 4: Amplop Digital
+                document.getElementById('edit-bank1-name').value = invitationData.bank1Name;
+                document.getElementById('edit-bank1-num').value = invitationData.bank1Number;
+                document.getElementById('edit-bank1-holder').value = invitationData.bank1Holder;
+                document.getElementById('edit-bank2-name').value = invitationData.bank2Name;
+                document.getElementById('edit-bank2-num').value = invitationData.bank2Number;
+                document.getElementById('edit-bank2-holder').value = invitationData.bank2Holder;
+
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // --- Simpan Semua Perubahan ---
+        document.getElementById('customizer-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            invitationData.childName = document.getElementById('edit-child-name').value.trim() || defaultInvitationData.childName;
+            invitationData.nickname = document.getElementById('edit-nickname').value.trim() || defaultInvitationData.nickname;
+            invitationData.parents = document.getElementById('edit-parents').value.trim() || defaultInvitationData.parents;
+            invitationData.eventDateISO = document.getElementById('edit-datetime').value || defaultInvitationData.eventDateISO;
+            invitationData.timeText = document.getElementById('edit-time-text').value.trim() || defaultInvitationData.timeText;
+            invitationData.venue = document.getElementById('edit-venue').value.trim() || defaultInvitationData.venue;
+            invitationData.address = document.getElementById('edit-address').value.trim() || defaultInvitationData.address;
+
+            // Foto & Galeri
+            invitationData.photoUrl = draftProfilePhoto;
+            invitationData.gallery = JSON.parse(JSON.stringify(draftGallery));
+
+            // Audio
+            const selectedAudioMode = document.querySelector('input[name="audio-mode"]:checked').value;
+            invitationData.audioMode = selectedAudioMode;
+            invitationData.songTitle = document.getElementById('edit-song-title').value.trim() || "Tema Superhero Spider-Man";
+            invitationData.audioUrl = document.getElementById('edit-audio-url').value.trim();
+
+            if (selectedAudioMode === 'upload' && pendingUploadedAudioBlob) {
+                try {
+                    await saveAudioBlobToDB(pendingUploadedAudioBlob);
+                    invitationData.uploadedFileName = pendingUploadedAudioName;
+                } catch (err) {
+                    showToast("Gagal menyimpan file MP3 ke browser.");
+                }
+            }
+
+            // Amplop Digital
+            invitationData.bank1Name = document.getElementById('edit-bank1-name').value.trim() || defaultInvitationData.bank1Name;
+            invitationData.bank1Number = document.getElementById('edit-bank1-num').value.trim() || defaultInvitationData.bank1Number;
+            invitationData.bank1Holder = document.getElementById('edit-bank1-holder').value.trim() || defaultInvitationData.bank1Holder;
+            invitationData.bank2Name = document.getElementById('edit-bank2-name').value.trim() || defaultInvitationData.bank2Name;
+            invitationData.bank2Number = document.getElementById('edit-bank2-num').value.trim() || defaultInvitationData.bank2Number;
+            invitationData.bank2Holder = document.getElementById('edit-bank2-holder').value.trim() || defaultInvitationData.bank2Holder;
+
+            try {
+                localStorage.setItem('spidey_khitan_data', JSON.stringify(invitationData));
+                renderInvitationUI();
+                updateCountdown();
+                toggleEditModal(false);
+                showToast("Semua perubahan foto, lagu & data tersimpan!");
+                if (isAudioPlaying) {
+                    await playActiveAudio();
+                }
+            } catch (storageErr) {
+                showToast("Ukuran foto terlalu besar untuk penyimpanan lokal. Kurangi jumlah foto atau gunakan URL.");
+            }
+        });
+
+        async function resetDefaultData() {
+            invitationData = JSON.parse(JSON.stringify(defaultInvitationData));
+            localStorage.removeItem('spidey_khitan_data');
+            await deleteAudioBlobFromDB().catch(() => {});
+            stopAllAudio();
+            renderInvitationUI();
+            updateCountdown();
+            toggleEditModal(false);
+            showToast("Undangan dikembalikan ke pengaturan awal.");
+        }
+
+        // 13. AMBIL PARAMETER NAMA TAMU DARI URL (?to=Nama+Tamu)
+        function parseGuestFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const guestParam = urlParams.get('to');
+            if (guestParam && guestParam.trim() !== '') {
+                document.getElementById('guest-name-display').textContent = guestParam.trim();
+                document.getElementById('rsvp-name').value = guestParam.trim();
+            }
+        }
+
+        // INISIALISASI SAAT HALAMAN DIMUAT
+        window.addEventListener('DOMContentLoaded', () => {
+            parseGuestFromURL();
+            renderInvitationUI();
+            renderWishes();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        });
+    </script>
+</body>
+</html>
